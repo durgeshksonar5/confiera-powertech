@@ -42,6 +42,121 @@
     <link rel="stylesheet" href="assets/css/solar-calculator.css">
     <link rel="stylesheet" href="assets/css/about-restructured.css">
 
+    <!-- City Locations SEO Dropdown Styles -->
+    <style>
+        .city-seo-dropdown-wrap {
+            margin-top: 50px;
+        }
+        .city-seo-dropdown {
+            background: #FFFFFF;
+            border: 1px solid #E5ECE7;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(16, 39, 29, 0.06);
+            overflow: hidden;
+        }
+        .city-seo-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 26px;
+            background: #FFFFFF;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+        .city-seo-toggle:hover {
+            background: #FAFCFA;
+        }
+        .city-seo-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.45;
+            color: #10271D;
+            margin: 0;
+        }
+        .city-seo-icon {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            line-height: 1;
+            color: #3E8210;
+            transition: transform 0.25s ease;
+        }
+        .city-seo-dropdown.is-open .city-seo-icon {
+            transform: rotate(45deg);
+        }
+        .city-seo-panel {
+            display: none;
+            padding: 0 26px 24px;
+            border-top: 1px solid #E7F0E9;
+        }
+        .city-seo-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            padding-top: 20px;
+        }
+        .city-seo-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #F4F7F2;
+            border: 1px solid #DCE6D5;
+            color: #10271D;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .city-seo-link i {
+            color: #3E8210;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .city-seo-link:hover {
+            background: #3E8210;
+            border-color: #3E8210;
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+        .city-seo-link:hover i {
+            color: #9FD456;
+        }
+        @media (max-width: 991px) {
+            .city-seo-links-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 575px) {
+            .city-seo-dropdown-wrap {
+                margin-top: 32px;
+            }
+            .city-seo-toggle {
+                padding: 16px 18px;
+            }
+            .city-seo-title {
+                font-size: 15px;
+            }
+            .city-seo-panel {
+                padding: 0 18px 18px;
+            }
+            .city-seo-links-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding-top: 16px;
+            }
+        }
+    </style>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4VQZPR2SEB"></script>
     <script>
@@ -1530,6 +1645,30 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- ========================= [ Service Locations SEO Dropdown Start ] ========================= -->
+                <div class="city-seo-dropdown-wrap fade_down">
+                    <div class="city-seo-dropdown" id="citySeoDropdown">
+                        <button type="button" class="city-seo-toggle" id="citySeoToggle" aria-expanded="false" aria-controls="citySeoPanel">
+                            <span class="city-seo-title">We Are Also Available in Below Cities, Do Contact Us For More Details.</span>
+                            <span class="city-seo-icon" aria-hidden="true"><i class="ri-add-line"></i></span>
+                        </button>
+                        <div class="city-seo-panel" id="citySeoPanel">
+                            <div class="city-seo-links-grid">
+                                <a href="locations/pune.html" class="city-seo-link"><i class="ri-map-pin-2-line"></i> Solar EPC &amp; Installation in Pune</a>
+                                <a href="locations/mumbai.html" class="city-seo-link"><i class="ri-map-pin-2-line"></i> Solar EPC &amp; Rooftop Solar in Mumbai</a>
+                                <a href="locations/pcmc.html" class="city-seo-link"><i class="ri-map-pin-2-line"></i> Industrial &amp; Rooftop Solar in PCMC</a>
+                                <a href="locations/viman-nagar.html" class="city-seo-link"><i class="ri-map-pin-2-line"></i> Commercial &amp; Rooftop Solar in Viman Nagar</a>
+                                <a href="locations/balewadi.html" class="city-seo-link"><i class="ri-map-pin-2-line"></i> Rooftop &amp; Hybrid Solar in Balewadi</a>
+                                <a href="locations/chinchwad.html" class="city-seo-link"><i class="ri-map-pin-2-line"></i> Industrial Rooftop &amp; Solar in Chinchwad</a>
+                                <a href="locations/aundh.html" class="city-seo-link"><i class="ri-map-pin-2-line"></i> Residential &amp; Commercial Solar in Aundh</a>
+                                <a href="locations/baner.html" class="city-seo-link"><i class="ri-map-pin-2-line"></i> Commercial &amp; Rooftop Solar in Baner</a>
+                                <a href="locations/wakad.html" class="city-seo-link"><i class="ri-map-pin-2-line"></i> Housing Society &amp; Rooftop Solar in Wakad</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ========================= [ Service Locations SEO Dropdown Exit ] ========================= -->
             </div>
         </div>
         <!-- ========================= [ FAQ Section Exit ] ========================= -->
@@ -1708,6 +1847,18 @@
     <script src="assets/js/script.js"></script>
     <!-- ====================== [ Solar Calculator JS ] ========================= -->
     <script src="assets/js/solar-calculator.js"></script>
+    <!-- ====================== [ City Locations SEO Dropdown Toggle ] ========================= -->
+    <script>
+        jQuery(function($) {
+            $("#citySeoToggle").on("click", function() {
+                var $wrapper = $("#citySeoDropdown");
+                var $panel = $("#citySeoPanel");
+                var isOpen = $wrapper.toggleClass("is-open").hasClass("is-open");
+                $(this).attr("aria-expanded", isOpen ? "true" : "false");
+                $panel.stop(true, true).slideToggle(280);
+            });
+        });
+    </script>
 </body>
 
 </html>
